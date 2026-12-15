@@ -29,7 +29,6 @@
 - projectsyn/component-icap-virusscan
 - projectsyn/component-ingress-nginx
 - projectsyn/component-json-exporter
-- projectsyn/component-keycloak
 - projectsyn/component-kyverno
 - projectsyn/component-lieutenant
 - projectsyn/component-lieutenant-keycloak-idp-controller
