@@ -403,22 +403,22 @@ rich = "*"
 
 [[package]]
 name = "cruft"
-version = "2.16.0"
+version = "2.17.0"
 description = "Allows you to maintain all the necessary cruft for packaging and building projects separate from the code you intentionally write. Built on-top of CookieCutter."
 optional = false
 python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "cruft-2.16.0-py3-none-any.whl", hash = "sha256:96adb81f814300a9db0fca690eaa063547f5d3c25f486ac0a366cf8da5cdfb79"},
-    {file = "cruft-2.16.0.tar.gz", hash = "sha256:184662853fbc1c16c0137fe0e9444e0cbe95e40362f5ebb2d9fae33d9223e73f"},
+    {file = "cruft-2.17.0-py3-none-any.whl", hash = "sha256:163211c86198f43ac0712697a10b52504446a15fa248a1792395fbb06ad169a6"},
+    {file = "cruft-2.17.0.tar.gz", hash = "sha256:47ee1ac48d4a6b49e805ca27f6506fba98670709be1ed6de6de661d1e7a45e27"},
 ]
 
 [package.dependencies]
 click = ">=7.1.2"
-cookiecutter = ">=1.7"
-gitpython = ">=3.0"
+cookiecutter = ">=2.6"
+gitpython = ">=3.1.50"
 toml = {version = ">=0.10", markers = "python_version < \"3.11\""}
-typer = ">=0.4.0"
+typer = ">=0.12.5"
 
 [package.extras]
 pyproject = ["toml"]
@@ -999,15 +999,15 @@ windows-terminal = ["colorama (>=0.4.6)"]
 
 [[package]]
 name = "pygments"
-version = "2.21.0"
+version = "2.21.1"
 description = "Pygments is a syntax highlighting package written in Python."
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 markers = "python_version >= \"3.10\""
 files = [
-    {file = "pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"},
-    {file = "pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"},
+    {file = "pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"},
+    {file = "pygments-2.21.1.tar.gz", hash = "sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"},
 ]
 
 [package.extras]
@@ -1050,15 +1050,15 @@ unidecode = ["Unidecode (>=1.1.1)"]
 
 [[package]]
 name = "python-slugify"
-version = "9.2.1"
+version = "10.0.1"
 description = "A Python slugify application that also handles Unicode"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 markers = "python_version >= \"3.10\""
 files = [
-    {file = "python_slugify-9.2.1-py3-none-any.whl", hash = "sha256:e8632a79ae1acda22ce0fc0d57e996dcd996fcb8fab6e4bfdf94c60ad7bfa0d8"},
-    {file = "python_slugify-9.2.1.tar.gz", hash = "sha256:6fc4952279d6f757f4d1a3f4818a2a712d17aeaa38e5123a44bda56df81fe37c"},
+    {file = "python_slugify-10.0.1-py3-none-any.whl", hash = "sha256:2a6163ef8d3e0b2c9b7d5da446fdf52bfddcc330833ef9e1c69fd6813d65bfa7"},
+    {file = "python_slugify-10.0.1.tar.gz", hash = "sha256:b69543fb9bc065b751a7daf34936b3dcfb876627d45f75e20ff857ef5c25b6f3"},
 ]
 
 [package.dependencies]
