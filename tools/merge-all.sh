@@ -1,28 +1,32 @@
 #!/bin/bash
 # vim: et sw=2
 #
-# IMPORTANT: This has been tested for a single batch of template sync PRs so
-# far!
-#
-# This expects to run in a directory where `commodore component sync` or
-# `commodore catalog compile` has been executed previously.
+# This script uses the GitHub CLI to find open template sync PRs and assists
+# the user in reviewing and merging them.
 #
 # Prerequisites:
 # * GitHub CLI as `gh`
+# * mikefarah's `yq`
+# * A copy of the `components.yaml` in this repo
 # * Logged in to GitHub with the GitHub CLI
 # * Permissions to approve and merge PRs on the repos with template sync PRs
 
-for c in dependencies/*; do
-  echo "checking $c..."
-  if ! cd "$c"; then
-    echo "Failed to cd to $c"
-    continue
-  fi
-  n=$(gh pr list  -l template-sync --json number -q .[0].number)
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 /path/to/components.yaml"
+  exit 1
+fi
+
+# NOTE(sg): The script currently assumes that template sync PRs are labeled
+# with `template-sync`.
+readonly pr_label="template-sync"
+
+for repo in $(yq '.[]' "$1"); do
+  echo "checking $repo..."
+  n=$(gh -R "$repo" pr list  -l "$pr_label" --json number -q '.[0].number')
   if [ "$n" != "" ]; then
-    gh pr view --comments "$n"
-    reviewed=$(gh pr view "$n" --json reviews -q '.reviews|length')
-    requests=$(gh pr view "$n" --json reviewRequests -q '.reviewRequests|length')
+    gh -R "$repo" pr view --comments "$n"
+    reviewed=$(gh -R "$repo" pr view "$n" --json reviews -q '.reviews|length')
+    requests=$(gh -R "$repo" pr view "$n" --json reviewRequests -q '.reviewRequests|length')
     done=false
     while ! $done; do
       read -r -p 'What do you want to do? (View [d]iff [m]erge [s]kip [q]uit) ' choice
@@ -31,7 +35,7 @@ for c in dependencies/*; do
           exit 0;
           ;;
         d|D)
-          gh pr diff "$n"
+          gh -R "$repo" pr diff "$n"
           ;;
         m|M)
           # NOTE(aa): Add a review if there are no reviews, or if there's an open review request.
@@ -40,13 +44,13 @@ for c in dependencies/*; do
           # don't actually have an open review request. These also fail to merge, but would be "fixable" with
           # a review here.
           if (( reviewed == 0 || requests > 0 )); then
-            gh pr review -a "$n"
+            gh -R "$repo" pr review -a "$n"
           fi
-          gh pr merge -m "$n"
+          gh -R "$repo" pr merge -m "$n"
           done=true
           ;;
         s|S)
-          echo "Skipping $c"
+          echo "Skipping $repo"
           done=true
           ;;
         *)
@@ -55,5 +59,4 @@ for c in dependencies/*; do
       esac
     done
   fi
-  cd ../..
 done
