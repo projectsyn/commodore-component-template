@@ -20,3 +20,24 @@ However, a part of the template is managed by a custom Python hook in `hooks/pos
 
 Notably, the Python hook will generate a suitable `renovate.json` for the rendered template.
 We've switched to this approach since the logic that defines the contents of the `renovate.json` has become complex enough that templating JSON with Jinja2 isn't readable anymore.
+
+## Merging all template PRs
+
+The repository provides a script `tools/merge-all.sh` which uses the [GitHub CLI](https://cli.github.com/) to approve and merge open template PRs.
+
+### Script usage
+
+The script must be called with the list of components for which it should attempt to merge template PRs.
+
+```
+git clone git@github.com:projectsyn/commodore-component-template
+cd commodore-component-template
+tools/merge-all.sh components.yaml
+```
+
+### Script prerequisites
+
+* The GitHub CLI must be available as `gh`
+* mikefarah's `yq` must be available in the path
+* The local environment must be logged in to GitHub with the GitHub CLI
+* The logged in GitHub user must have permissions to approve and merge PRs on the repos with template sync PRs
